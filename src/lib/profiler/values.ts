@@ -3,7 +3,7 @@ import type { ValueClass } from './types'
 /** Strings that mean "no value" without being empty. Lowercased, trimmed. */
 export const SENTINEL_VALUES = new Set(['n/a', 'na', 'unknown', 'null', 'none', 'nan', '-', '--', '?'])
 
-const DATE_CLASSES: ReadonlySet<ValueClass> = new Set(['dateIso', 'dateIsoDateTime', 'dateSlash', 'dateDash', 'dateMonthName'])
+const DATE_CLASSES: ReadonlySet<ValueClass> = new Set(['dateIso', 'dateIsoDateTime', 'dateSlash', 'dateDash', 'dateDot', 'dateMonthName'])
 const NUMERIC_CLASSES: ReadonlySet<ValueClass> = new Set(['integer', 'decimal', 'percent', 'bigint'])
 
 export const isDateClass = (c: ValueClass) => DATE_CLASSES.has(c)
@@ -17,11 +17,17 @@ export function classifyValue(raw: string): ValueClass {
   if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?$/.test(v)) return 'dateIsoDateTime'
   if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(v)) return 'dateSlash'
   if (/^\d{1,2}-\d{1,2}-\d{4}$/.test(v)) return 'dateDash'
+  if (/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(v)) return 'dateDot'
   if (/^[A-Za-z]{3,9}\.? \d{1,2},? \d{4}$/.test(v)) return 'dateMonthName'
   if (/^[-+]?\d{9,11}$/.test(v)) return 'bigint' // unix timestamp OR long id — the column decides
   if (/^[-+]?\d+$/.test(v)) return 'integer'
   if (/^[-+]?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$/.test(v)) return 'decimal'
-  if (/^[-+]?\d+(\.\d+)?\s*%$/.test(v)) return 'percent'
+  // European forms need a SECOND signal (comma decimal or ≥2 dot groups):
+  // a lone "12.500" stays a US decimal — see skill correction on locale ambiguity.
+  if (/^[-+]?\d{1,3}(\.\d{3})+,\d+$/.test(v)) return 'decimal' // 12.500,00
+  if (/^[-+]?\d{1,3}(\.\d{3}){2,}$/.test(v)) return 'decimal' // 1.234.567
+  if (/^[-+]?\d+,\d{1,2}$/.test(v)) return 'decimal' // 9,5  (but 1,234 stays US thousands)
+  if (/^[-+]?\d+([.,]\d+)?\s*%$/.test(v)) return 'percent'
   if (/^(true|false|yes|no)$/i.test(v)) return 'boolean'
   if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return 'email'
   return 'text'
@@ -32,6 +38,7 @@ export const FAMILY_LABELS: Record<string, string> = {
   dateIsoDateTime: 'yyyy-mm-dd hh:mm',
   dateSlash: 'dd/mm or mm/dd',
   dateDash: 'dd-mm-yyyy',
+  dateDot: 'dd.mm.yyyy',
   dateMonthName: 'month name',
   bigint: 'unix timestamp',
 }
@@ -73,8 +80,9 @@ export function parseDateValue(raw: string, cls: ValueClass): ParsedDate | null 
       return { time: Date.UTC(y, mo - 1, d, h, mi, s), ambiguous: false }
     }
     case 'dateSlash':
-    case 'dateDash': {
-      const sep = cls === 'dateSlash' ? '/' : '-'
+    case 'dateDash':
+    case 'dateDot': {
+      const sep = cls === 'dateSlash' ? '/' : cls === 'dateDash' ? '-' : '.'
       const [a, b, y] = v.split(sep).map(Number)
       const dayFirstOk = validDate(y, b, a)
       const monthFirstOk = validDate(y, a, b)
@@ -104,9 +112,15 @@ export function parseDateValue(raw: string, cls: ValueClass): ParsedDate | null 
 
 export function parseNumericValue(raw: string, cls: ValueClass): number | null {
   const v = raw.trim()
-  if (cls === 'percent') return Number(v.replace(/[%\s]/g, ''))
+  if (cls === 'percent') return Number(v.replace(/[%\s]/g, '').replace(',', '.'))
   if (cls === 'integer' || cls === 'bigint') return Number(v)
-  if (cls === 'decimal') return Number(v.replace(/,/g, ''))
+  if (cls === 'decimal') {
+    // European: dot-thousands and/or comma-decimal ("12.500,00", "1.234.567", "9,5")
+    if (/^[-+]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(v) || /^[-+]?\d+,\d+$/.test(v)) {
+      return Number(v.replace(/\./g, '').replace(',', '.'))
+    }
+    return Number(v.replace(/,/g, '')) // US: comma-thousands
+  }
   return null
 }
 

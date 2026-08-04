@@ -101,8 +101,10 @@ function decideType(x: {
   if (x.numericCount / n >= 0.8) return 'number'
   // Low cardinality alone isn't enough for "category": repeated free-text
   // templates (support notes, comments) fool a ratio-only rule. Labels are short.
-  const fewDistinct = n >= 20 ? x.distinctCount / n <= 0.1 : x.distinctCount <= 10
-  if (fewDistinct && x.avgLength <= 40) return 'category'
+  // The absolute cap matters for small files, where 5 legit categories in 36
+  // rows already exceed a 10% ratio.
+  const fewDistinct = x.distinctCount <= 12 || (n >= 20 && x.distinctCount / n <= 0.1)
+  if (fewDistinct && x.avgLength <= 40 && x.uniquenessRatio < 0.9) return 'category'
   if (x.uniquenessRatio >= 0.95) return 'id'
   return 'text'
 }

@@ -12,6 +12,7 @@ export type ValueClass =
   | 'dateIsoDateTime'
   | 'dateSlash'
   | 'dateDash'
+  | 'dateDot'
   | 'dateMonthName'
   | 'boolean'
   | 'email'
