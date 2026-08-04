@@ -3,8 +3,9 @@
 ## By: Juan Pablo Cañón Contreras
 
 > This notes will somehow represent my thought process during the solution of the challenge.
-> I will include a PDF file with handmade digital notes as part of this notes, since I 
-> always begin with a written design, brainstorm and plan before I solve any problem.
+> Before I sit down to write the first line of code, I always begin with a written
+> design, brainstorm and plan. For this challenge, that usual first ritual became
+> these [handmade digital notes](docs/handwritten-notes.pdf).
 > If you do read this completely, I hope you do get as much fun as I had solving this.
 
 
@@ -27,4 +28,3 @@
 9. What did I learn this challenge: AI can sometimes be the showman, but in this scenario what truly helped me was understanding the data itself and the requirements. Once you truly understand the problem and what you must achieve, you can cut right through and get great results.
 
 *(No API keys were ever committed — `.gitignore` from commit 1, keys live in sessionStorage or an ignored `.env.local`.)*
-

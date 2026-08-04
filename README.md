@@ -112,8 +112,15 @@ The [full-page capture](docs/screenshot.png) shows the whole assessment in one i
 
 ## Project tour
 
+Before I sit down to write the first line of code, I always grab a pen and turn the
+problem into a written design, a brainstorm, and a plan. It is how I get what is in
+my head into something I can question before asking the computer to do anything.
+For this challenge, that first step became these
+[`handwritten notes`](docs/handwritten-notes.pdf).
+
 ```
 PLAN.md                     decisions & rejected alternatives, written before any code
+docs/handwritten-notes.pdf  the doodle I made before writing the first line of code
 notebooks/                  exploration notebook + the ground-truth issue catalogue
 src/lib/csv.ts              parsing: delimiter sniffing, header heuristics
 src/lib/profiler/           the deterministic engine (columns + generic cross-checks)
