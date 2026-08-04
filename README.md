@@ -54,8 +54,8 @@ Two ways, pick one — **nothing is ever committed**:
 - **For local dev:** `cp .env.example .env.local` and set `VITE_ANTHROPIC_API_KEY`
   (`.env.local` is gitignored).
 
-Model: `claude-opus-5`. A full analysis is two calls, ~13k tokens in / ~4k out
-(≈ $0.15–0.30 with your own key).
+Model: `claude-sonnet-5`. A full analysis is two calls, ~13k tokens in / ~4k out —
+a few cents with your own key.
 
 ## Tests
 

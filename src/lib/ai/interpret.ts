@@ -6,7 +6,7 @@ import { buildPayload } from './payload'
 import { SYSTEM_PROMPT, buildUserMessage } from './prompts'
 import { INTERPRETATION_SCHEMA, type Interpretation } from './schema'
 
-export const MODEL = 'claude-opus-5'
+export const MODEL = 'claude-sonnet-5'
 
 /** Data the caller gets back beside the interpretation itself. */
 export interface InterpretationResult {
