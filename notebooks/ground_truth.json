@@ -1,0 +1,151 @@
+{
+  "dataset": {
+    "rows": 1182,
+    "columns": 22
+  },
+  "issues": [
+    {
+      "id": "GT-01",
+      "category": "missing",
+      "title": "Null values across 12 columns",
+      "columns": {
+        "csat_score": 140,
+        "cust_seg_cd": 139,
+        "disc_pct": 129,
+        "pmt_method": 113,
+        "currency": 86,
+        "cust_email": 79,
+        "ship_dt": 64,
+        "svc_notes": 55,
+        "cust_name": 53,
+        "prod_cat": 45,
+        "unit_price": 28,
+        "line_total": 28
+      }
+    },
+    {
+      "id": "GT-02",
+      "category": "missing",
+      "title": "Disguised nulls: 'n/a' strings inside numeric csat_score",
+      "columns": {
+        "csat_score": 21
+      }
+    },
+    {
+      "id": "GT-03",
+      "category": "duplicates",
+      "title": "Exact duplicate rows",
+      "count": 20
+    },
+    {
+      "id": "GT-04",
+      "category": "duplicates",
+      "title": "Duplicated order_id (19 identical + 12 conflicting groups)",
+      "count": 63,
+      "conflicting_groups": 12
+    },
+    {
+      "id": "GT-05",
+      "category": "format",
+      "title": "order_dt uses 6 date formats incl. unix timestamps",
+      "families": {
+        "iso_date": 530,
+        "slash dd/mm or mm/dd": 235,
+        "iso_datetime": 193,
+        "dash dd-mm-yyyy": 96,
+        "text 'Mon dd, yyyy'": 93,
+        "unix_timestamp": 35
+      }
+    },
+    {
+      "id": "GT-06",
+      "category": "format",
+      "title": "Ambiguous dd/mm vs mm/dd dates",
+      "count": 89
+    },
+    {
+      "id": "GT-07",
+      "category": "integrity",
+      "title": "Ship date before order date",
+      "count": 60
+    },
+    {
+      "id": "GT-08",
+      "category": "integrity",
+      "title": "Shipping lag over 60 days",
+      "count": 27
+    },
+    {
+      "id": "GT-09",
+      "category": "format",
+      "title": "disc_pct mixes decimals, '5%' and '20 %' strings",
+      "percent_strings": 387,
+      "decimals": 666
+    },
+    {
+      "id": "GT-10",
+      "category": "integrity",
+      "title": "line_total ignores discount (gross in ~92% of rows); 94 rows match no formula",
+      "matches_gross": 1060,
+      "matches_net": 582,
+      "matches_neither": 94
+    },
+    {
+      "id": "GT-11",
+      "category": "integrity",
+      "title": "Negative quantities (not explained by returns)",
+      "count": 32
+    },
+    {
+      "id": "GT-12",
+      "category": "outlier",
+      "title": "Quantity outliers (IQR)",
+      "count": 33,
+      "max": 250
+    },
+    {
+      "id": "GT-13",
+      "category": "range",
+      "title": "csat_score = 10 on a 1\u20135 scale",
+      "count": 49
+    },
+    {
+      "id": "GT-14",
+      "category": "consistency",
+      "title": "Categorical spelling chaos (case/separators/synonyms)",
+      "raw_spellings": {
+        "currency": 5,
+        "chnl": 11,
+        "pmt_method": 10,
+        "ord_status": 12,
+        "prod_cat": 32,
+        "ship_country": 9,
+        "ship_region": 23
+      }
+    },
+    {
+      "id": "GT-15",
+      "category": "consistency",
+      "title": "Email case inconsistency",
+      "count": 272
+    },
+    {
+      "id": "GT-16",
+      "category": "semantic",
+      "title": "Cryptic mystery segment X9 in cust_seg_cd",
+      "count": 146
+    },
+    {
+      "id": "GT-17",
+      "category": "semantic",
+      "title": "Mixed currencies (USD+CAD) in one amount column \u2014 revenue not summable",
+      "unlabeled": 86
+    }
+  ],
+  "verified_ok": [
+    "postal codes match country format",
+    "emails structurally valid",
+    "no negative prices",
+    "no future dates"
+  ]
+}
