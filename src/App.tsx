@@ -5,6 +5,9 @@ import { profileDataset } from './lib/profiler'
 import { buildFindings, computeScore } from './lib/findings'
 import { UploadZone } from './components/UploadZone'
 import { AiBriefing } from './components/AiBriefing'
+import { Dashboard } from './components/dashboard/Dashboard'
+import { heuristicSpec } from './lib/dashboard/spec'
+import type { DashboardResult } from './lib/ai/dashboard'
 import { ParsePreview } from './components/ParsePreview'
 import { ScoreCard } from './components/ScoreCard'
 import { FindingsList } from './components/FindingsList'
@@ -14,6 +17,7 @@ function App() {
   const [parsed, setParsed] = useState<ParsedCsv | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [aiDashboard, setAiDashboard] = useState<DashboardResult | null>(null)
 
   const analysis = useMemo(() => {
     if (!parsed) return null
@@ -25,6 +29,7 @@ function App() {
   async function handleFile(file: File) {
     setBusy(true)
     setError(null)
+    setAiDashboard(null)
     try {
       setParsed(await parseCsvFile(file))
     } catch (e) {
@@ -80,6 +85,7 @@ function App() {
                 onClick={() => {
                   setParsed(null)
                   setError(null)
+                  setAiDashboard(null)
                 }}
                 className="ml-auto flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100"
               >
@@ -105,6 +111,13 @@ function App() {
               parsed={parsed}
               profile={analysis.profile}
               findings={analysis.findings}
+              onDashboard={setAiDashboard}
+            />
+            <Dashboard
+              spec={aiDashboard?.spec ?? heuristicSpec(analysis.profile)}
+              parsed={parsed}
+              profile={analysis.profile}
+              droppedByGuard={aiDashboard?.validation.dropped.length ?? 0}
             />
             <FindingsList findings={analysis.findings} />
             <ColumnGlance columns={analysis.profile.columns} rowCount={analysis.profile.rowCount} />

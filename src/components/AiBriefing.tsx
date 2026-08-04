@@ -5,12 +5,15 @@ import type { Finding } from '../lib/findings'
 import type { DatasetProfile } from '../lib/profiler'
 import { getApiKey, keyLooksValid, setApiKey } from '../lib/ai/key'
 import { runInterpretation, type InterpretationResult } from '../lib/ai/interpret'
+import { runDashboardSpec, type DashboardResult } from '../lib/ai/dashboard'
 import { SAMPLE_ROW_COUNT } from '../lib/ai/payload'
 
 interface Props {
   parsed: ParsedCsv
   profile: DatasetProfile
   findings: Finding[]
+  /** dashboard spec arrives here; null = call failed, keep the heuristic */
+  onDashboard: (result: DashboardResult | null) => void
 }
 
 const CONFIDENCE_STYLES = {
@@ -19,7 +22,7 @@ const CONFIDENCE_STYLES = {
   low: 'bg-slate-200 text-slate-600',
 } as const
 
-export function AiBriefing({ parsed, profile, findings }: Props) {
+export function AiBriefing({ parsed, profile, findings, onDashboard }: Props) {
   const [key, setKey] = useState(getApiKey())
   const [draft, setDraft] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle')
@@ -29,6 +32,9 @@ export function AiBriefing({ parsed, profile, findings }: Props) {
   async function generate() {
     setStatus('loading')
     setError('')
+    // Two independent structured calls in parallel: the briefing (blocking for
+    // this section) and the dashboard spec (non-fatal — heuristic stays on failure).
+    const dashboardPromise = runDashboardSpec(parsed, profile, key).catch(() => null)
     try {
       setResult(await runInterpretation(parsed, profile, findings, key))
       setStatus('done')
@@ -36,6 +42,7 @@ export function AiBriefing({ parsed, profile, findings }: Props) {
       setError(e instanceof Error ? e.message : 'Something went wrong.')
       setStatus('error')
     }
+    onDashboard(await dashboardPromise)
   }
 
   return (
