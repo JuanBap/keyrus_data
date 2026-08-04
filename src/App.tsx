@@ -6,6 +6,7 @@ import { buildFindings, computeScore } from './lib/findings'
 import { UploadZone } from './components/UploadZone'
 import { AiBriefing } from './components/AiBriefing'
 import { Collapsible } from './components/Collapsible'
+import { HowItWorks } from './components/HowItWorks'
 import { Dashboard } from './components/dashboard/Dashboard'
 import { heuristicSpec } from './lib/dashboard/spec'
 import type { DashboardResult } from './lib/ai/dashboard'
@@ -13,6 +14,18 @@ import { ParsePreview } from './components/ParsePreview'
 import { ScoreCard } from './components/ScoreCard'
 import { FindingsList } from './components/FindingsList'
 import { ColumnGlance } from './components/ColumnGlance'
+
+/** Renders public/keyrus-logo.png when present; disappears silently when it isn't. */
+function KeyrusLogo() {
+  const [loaded, setLoaded] = useState(true)
+  if (!loaded) return null
+  return (
+    <>
+      <img src="/keyrus-logo.png" alt="Keyrus" className="h-8 w-auto" onError={() => setLoaded(false)} />
+      <div className="h-6 w-px bg-slate-200" />
+    </>
+  )
+}
 
 function App() {
   const [parsed, setParsed] = useState<ParsedCsv | null>(null)
@@ -44,12 +57,16 @@ function App() {
     <div className="min-h-screen">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-6 py-4">
+          <KeyrusLogo />
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white">
             <BarChart3 className="h-5 w-5" />
           </div>
           <div>
             <h1 className="font-semibold leading-tight tracking-tight">Data Onboarding Assistant</h1>
             <p className="text-xs text-slate-500">Drop a client CSV, get an honest first read.</p>
+          </div>
+          <div className="ml-auto">
+            <HowItWorks />
           </div>
         </div>
       </header>
