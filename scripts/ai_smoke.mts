@@ -2,7 +2,7 @@
  * Headless smoke test for the LLM layer — runs the exact same code path the UI
  * uses, against the real sample, printing the briefing to the terminal.
  *
- *   node --experimental-strip-types scripts/ai_smoke.mts
+ *   npx tsx scripts/ai_smoke.mts
  *
  * Key resolution: ANTHROPIC_API_KEY env var, or VITE_ANTHROPIC_API_KEY from .env.local.
  */
