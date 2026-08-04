@@ -51,8 +51,8 @@ Google Chrome only for the screenshot script.
 ## Quick start
 
 ```bash
-git clone <this-repo>
-cd <repo>
+git clone https://github.com/JuanBap/keyrus_data.git
+cd keyrus_data
 npm install
 npm run dev        # → http://localhost:5173
 ```
