@@ -8,3 +8,4 @@
 > If you do read this completely, I hope you do get as much fun as I had solving this.
 
 
+1. I start by writing down a plan, since its my way to properly tell the AI whats going on my head and to have a mix between my criteria and knowledge, since I'm the one with proper understanding of the situation.
