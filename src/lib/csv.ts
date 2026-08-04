@@ -127,8 +127,10 @@ function looksLikeHeader(firstRow: string[]): boolean {
   if (cells.length === 0) return false
   const dataLike = cells.filter(isDataLikeValue).length
   if (dataLike / cells.length > 0.4) return false
+  // Majority-distinct is enough: real headers DO repeat names sometimes
+  // (normalizeHeaders dedupes them) — a data row repeats far more.
   const unique = new Set(cells.map((c) => c.toLowerCase()))
-  return unique.size >= cells.length * 0.9
+  return unique.size >= cells.length * 0.5
 }
 
 function isDataLikeValue(cell: string): boolean {
