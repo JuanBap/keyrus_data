@@ -1,0 +1,61 @@
+employee_id,full_name,department,office,hire_date,salary_usd,fte,manager_id
+E-1000,Camila Torres 0,Engineering,Bogotá,2015-01-01,48000,0.5,
+E-1001,Andrés Rojas 1,Sales,Mexico City,2016-02-02,55500,1.0,E-1000
+E-1002,Lucía Fernández 2,Finance,Madrid,2017-03-03,63000,1.0,E-1000
+E-1003,Mateo Vargas 3,Operations,Remote,2018-04-04,70500,1.0,E-1000
+E-1004,Valentina Cruz 4,People,Bogotá,2019-05-05,78000,1.0,E-1000
+E-1005,Samuel Ortiz 5,Engineering,Mexico City,2020-06-06,85500,0.8,E-1000
+E-1006,Isabella Marín 6,Sales,Madrid,2021-07-07,93000,1.0,E-1000
+E-1007,Daniel Pardo 7,Finance,Remote,2022-08-08,100500,0.5,E-1000
+E-1008,Mariana Silva 8,Operations,Bogotá,2023-09-09,108000,1.0,E-1001
+E-1009,Tomás Herrera 9,People,Mexico City,2024-10-10,115500,1.0,E-1001
+E-1010,Camila Torres 10,Engineering,Madrid,2015-11-11,123000,0.8,E-1001
+E-1011,Andrés Rojas 11,Sales,Remote,2016-12-12,130500,1.0,E-1001
+E-1012,Lucía Fernández 12,Finance,Bogotá,2017-01-13,48000,1.0,E-1001
+E-1013,Mateo Vargas 13,Operations,Mexico City,2018-02-14,55500,1.0,E-1001
+E-1014,Valentina Cruz 14,People,Madrid,2019-03-15,63000,0.5,E-1001
+E-1015,Samuel Ortiz 15,Engineering,Remote,2020-04-16,70500,0.8,E-1001
+E-1016,Isabella Marín 16,Sales,Bogotá,2021-05-17,78000,1.0,E-1002
+E-1017,Daniel Pardo 17,Finance,Mexico City,2022-06-18,85500,1.0,E-1002
+E-1018,Mariana Silva 18,Operations,Madrid,2023-07-19,93000,1.0,E-1002
+E-1019,Tomás Herrera 19,People,Remote,2024-08-20,100500,1.0,E-1002
+E-1020,Camila Torres 20,Engineering,Bogotá,2015-09-21,108000,0.8,E-1002
+E-1021,Andrés Rojas 21,Sales,Mexico City,2016-10-22,115500,0.5,E-1002
+E-1022,Lucía Fernández 22,Finance,Madrid,2017-11-23,123000,1.0,E-1002
+E-1023,Mateo Vargas 23,Operations,Remote,2018-12-24,130500,1.0,E-1002
+E-1024,Valentina Cruz 24,People,Bogotá,2019-01-25,48000,1.0,E-1003
+E-1025,Samuel Ortiz 25,Engineering,Mexico City,2020-02-26,55500,0.8,E-1003
+E-1026,Isabella Marín 26,Sales,Madrid,2021-03-27,63000,1.0,E-1003
+E-1027,Daniel Pardo 27,Finance,Remote,2022-04-01,70500,1.0,E-1003
+E-1028,Mariana Silva 28,Operations,Bogotá,2023-05-02,78000,0.5,E-1003
+E-1029,Tomás Herrera 29,People,Mexico City,2024-06-03,85500,1.0,E-1003
+E-1030,Camila Torres 30,Engineering,Madrid,2015-07-04,93000,0.8,E-1003
+E-1031,Andrés Rojas 31,Sales,Remote,2016-08-05,100500,1.0,E-1003
+E-1032,Lucía Fernández 32,Finance,Bogotá,2017-09-06,108000,1.0,E-1004
+E-1033,Mateo Vargas 33,Operations,Mexico City,2018-10-07,115500,1.0,E-1004
+E-1034,Valentina Cruz 34,People,Madrid,2019-11-08,123000,1.0,E-1004
+E-1035,Samuel Ortiz 35,Engineering,Remote,2020-12-09,130500,0.5,E-1004
+E-1036,Isabella Marín 36,Sales,Bogotá,2021-01-10,48000,1.0,E-1004
+E-1037,Daniel Pardo 37,Finance,Mexico City,2022-02-11,55500,1.0,E-1004
+E-1038,Mariana Silva 38,Operations,Madrid,2023-03-12,63000,1.0,E-1004
+E-1039,Tomás Herrera 39,People,Remote,2024-04-13,70500,1.0,E-1004
+E-1040,Camila Torres 40,Engineering,Bogotá,2015-05-14,78000,0.8,E-1005
+E-1041,Andrés Rojas 41,Sales,Mexico City,2016-06-15,85500,1.0,E-1005
+E-1042,Lucía Fernández 42,Finance,Madrid,2017-07-16,93000,0.5,E-1005
+E-1043,Mateo Vargas 43,Operations,Remote,2018-08-17,100500,1.0,E-1005
+E-1044,Valentina Cruz 44,People,Bogotá,2019-09-18,108000,1.0,E-1005
+E-1045,Samuel Ortiz 45,Engineering,Mexico City,2020-10-19,115500,0.8,E-1005
+E-1046,Isabella Marín 46,Sales,Madrid,2021-11-20,123000,1.0,E-1005
+E-1047,Daniel Pardo 47,Finance,Remote,2022-12-21,130500,1.0,E-1005
+E-1048,Mariana Silva 48,Operations,Bogotá,2023-01-22,48000,1.0,E-1006
+E-1049,Tomás Herrera 49,People,Mexico City,2024-02-23,55500,0.5,E-1006
+E-1050,Camila Torres 50,Engineering,Madrid,2015-03-24,63000,0.8,E-1006
+E-1051,Andrés Rojas 51,Sales,Remote,2016-04-25,70500,1.0,E-1006
+E-1052,Lucía Fernández 52,Finance,Bogotá,2017-05-26,78000,1.0,E-1006
+E-1053,Mateo Vargas 53,Operations,Mexico City,2018-06-27,85500,1.0,E-1006
+E-1054,Valentina Cruz 54,People,Madrid,2019-07-01,93000,1.0,E-1006
+E-1055,Samuel Ortiz 55,Engineering,Remote,2020-08-02,100500,0.8,E-1006
+E-1056,Isabella Marín 56,Sales,Bogotá,2021-09-03,108000,0.5,E-1007
+E-1057,Daniel Pardo 57,Finance,Mexico City,2022-10-04,115500,1.0,E-1007
+E-1058,Mariana Silva 58,Operations,Madrid,2023-11-05,123000,1.0,E-1007
+E-1059,Tomás Herrera 59,People,Remote,2024-12-06,130500,1.0,E-1007
