@@ -4,6 +4,7 @@ import { delimiterLabel, parseCsvFile, type ParsedCsv } from './lib/csv'
 import { profileDataset } from './lib/profiler'
 import { buildFindings, computeScore } from './lib/findings'
 import { UploadZone } from './components/UploadZone'
+import { AiBriefing } from './components/AiBriefing'
 import { ParsePreview } from './components/ParsePreview'
 import { ScoreCard } from './components/ScoreCard'
 import { FindingsList } from './components/FindingsList'
@@ -99,6 +100,12 @@ function App() {
             )}
 
             <ScoreCard score={analysis.score} />
+            <AiBriefing
+              key={`${parsed.fileName}-${parsed.rows.length}`}
+              parsed={parsed}
+              profile={analysis.profile}
+              findings={analysis.findings}
+            />
             <FindingsList findings={analysis.findings} />
             <ColumnGlance columns={analysis.profile.columns} rowCount={analysis.profile.rowCount} />
 
