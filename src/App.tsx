@@ -15,13 +15,13 @@ import { ScoreCard } from './components/ScoreCard'
 import { FindingsList } from './components/FindingsList'
 import { ColumnGlance } from './components/ColumnGlance'
 
-/** Renders public/keyrus-logo.png when present; disappears silently when it isn't. */
+/** Renders public/keyrus-logo.svg when present; disappears silently when it isn't. */
 function KeyrusLogo() {
   const [loaded, setLoaded] = useState(true)
   if (!loaded) return null
   return (
     <>
-      <img src="/keyrus-logo.png" alt="Keyrus" className="h-8 w-auto" onError={() => setLoaded(false)} />
+      <img src="/keyrus-logo.svg" alt="Keyrus" className="h-9 w-auto" onError={() => setLoaded(false)} />
       <div className="h-6 w-px bg-slate-200" />
     </>
   )

@@ -4,7 +4,7 @@ Drop a client CSV, get an honest first read: what's in it, what looks wrong, and
 to ask the client at kickoff — written for someone who shouldn't need to know what a
 null is.
 
-![App screenshot](docs/screenshot.png)
+![App screenshot](docs/shot-hero.png)
 
 ## What it does
 
@@ -33,6 +33,21 @@ null is.
 Everything deterministic works **without any API key** — the AI sections simply stay
 locked until you bring one.
 
+## Requirements
+
+Works the same on **macOS, Linux and Windows** — it's a plain Vite + React app with
+no OS-specific dependencies. You need:
+
+| What | Version | How to get it |
+|---|---|---|
+| **Node.js** | 20.19+ or 22+ (LTS recommended) | macOS: `brew install node` · Windows: [nodejs.org](https://nodejs.org) installer or `winget install OpenJS.NodeJS.LTS` · Linux: [nvm](https://github.com/nvm-sh/nvm) or your package manager |
+| **npm** | ships with Node | verify with `node -v && npm -v` |
+| A modern browser | Chrome / Edge / Firefox / Safari | — |
+| **Anthropic API key** | only for the AI sections | [platform.claude.com](https://platform.claude.com) → API keys. Everything deterministic works without one. |
+
+Optional extras: Python 3.10+ only if you want to re-run the exploration notebook;
+Google Chrome only for the screenshot script.
+
 ## Quick start
 
 ```bash
@@ -42,17 +57,22 @@ npm install
 npm run dev        # → http://localhost:5173
 ```
 
-Drop `data/lakeside_orders_sample.csv` (or any CSV) onto the page.
+Then drop `data/lakeside_orders_sample.csv` (or any CSV you like) onto the page.
 
-## Model credentials
-
-Two ways, pick one — **nothing is ever committed**:
-
-- **In the app (primary):** paste your Anthropic API key into the AI-briefing panel.
-  It lives in `sessionStorage` (dies with the tab) and is sent only to
-  `api.anthropic.com`.
-- **For local dev:** `cp .env.example .env.local` and set `VITE_ANTHROPIC_API_KEY`
-  (`.env.local` is gitignored).
+> ⚠️ **Don't forget the API key** if you want the AI briefing and the Claude-picked
+> dashboard. Before `npm run dev`:
+>
+> ```bash
+> cp .env.example .env.local        # Windows (cmd): copy .env.example .env.local
+> ```
+>
+> …then open `.env.local` and set `VITE_ANTHROPIC_API_KEY=sk-ant-…`. If the dev
+> server was already running, restart it so Vite picks up the file.
+>
+> **No terminal needed alternative:** skip the file entirely and paste the key
+> directly into the app's AI-briefing panel (kept in `sessionStorage`, dies with
+> the tab). Either way, keys are sent only to `api.anthropic.com` and **never
+> committed** — `.env.local` is gitignored.
 
 Model: `claude-sonnet-5`. A full analysis is two calls, ~13k tokens in / ~4k out —
 a few cents with your own key.
@@ -70,6 +90,25 @@ exploration notebook ([`notebooks/01_exploration.ipynb`](notebooks/01_exploratio
 → `ground_truth.json`), and [`tests/foreign.test.ts`](tests/foreign.test.ts) replays
 the reviewer-with-a-different-file scenario: a clean HR dataset that must score clean,
 a European marketing file, and seven hostile CSVs.
+
+## A tour in screenshots
+
+**The dashboard** — cards picked by Claude, every number recomputed locally, every
+quiet decision disclosed on the card:
+
+![Dashboard](docs/shot-dashboard.png)
+
+**The AI briefing** — written to the client about their own data; kickoff questions
+tucked behind a "For the Keyrus team" fold:
+
+![AI briefing](docs/shot-briefing.png)
+
+**"How it works"** — the architecture as a doodle, plus scope & honest limitations,
+one click away for any curious reader:
+
+![How it works](docs/shot-how-it-works.png)
+
+The [full-page capture](docs/screenshot.png) shows the whole assessment in one image.
 
 ## Project tour
 

@@ -30,5 +30,19 @@ if (await generate.count()) {
 
 mkdirSync('docs', { recursive: true })
 await page.screenshot({ path: 'docs/screenshot.png', fullPage: true })
-console.log('saved docs/screenshot.png')
+
+// Gallery shots for the README
+await page.evaluate(() => window.scrollTo(0, 0))
+await page.waitForTimeout(300)
+await page.screenshot({ path: 'docs/shot-hero.png' }) // header + score, viewport-sized
+
+await page.locator('section:has(h2:text("Dashboard"))').first().screenshot({ path: 'docs/shot-dashboard.png' })
+await page.locator('section:has(h2:text("AI briefing"))').first().screenshot({ path: 'docs/shot-briefing.png' })
+
+await page.getByRole('button', { name: /How it works/i }).click()
+await page.waitForSelector('text=The architecture, in one doodle')
+await page.waitForTimeout(300)
+await page.locator('[role="dialog"]').screenshot({ path: 'docs/shot-how-it-works.png' })
+
+console.log('saved docs/screenshot.png + 4 gallery shots')
 await browser.close()
