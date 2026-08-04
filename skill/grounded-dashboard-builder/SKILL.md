@@ -113,3 +113,12 @@ KPI row. More than ~7 meaningful classes → table (or fold the tail).
    but because every number it could ever need was already in its input and the schema
    gave it no field in which to compute. *Rule: design the task so the failure mode is
    structurally impossible, then audit anyway.*
+6. **Locale-ambiguous numbers need a second signal.** "12.500,00" is twelve thousand
+   five hundred; a lone "12.500" might be twelve and a half. Parsing European formats
+   greedily corrupted US decimals by a factor of 1000. *Rule: only read a value as
+   European when a comma decimal or a second dot group confirms it; a single ambiguous
+   token keeps the default locale.*
+7. **Ratio-only thresholds break on small files.** "distinct/rows ≤ 10%" correctly
+   finds categories in 1,200 rows and misses 5 legitimate channels in 36 rows (14%).
+   *Rule: pair every ratio threshold with an absolute bound, and test detectors on a
+   small file, not just the big one.*
