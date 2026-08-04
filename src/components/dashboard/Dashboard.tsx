@@ -44,11 +44,11 @@ export function Dashboard({ spec, parsed, profile, droppedByGuard }: Props) {
         )}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4">
         {cards.map(({ card, data }, i) => (
           <article
             key={`${card.type}-${card.column}-${i}`}
-            className={`rounded-2xl border border-slate-200 bg-white p-5 ${card.type === 'timeline' ? 'sm:col-span-2' : ''}`}
+            className="rounded-2xl border border-slate-200 bg-white p-5"
           >
             <h3 className="font-medium leading-snug">{card.title}</h3>
             <p className="mt-0.5 text-sm text-slate-500">{card.insight}</p>

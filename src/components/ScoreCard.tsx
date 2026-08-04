@@ -1,5 +1,13 @@
-import { Info } from 'lucide-react'
-import { SCORE_FORMULA, type QualityScore } from '../lib/findings'
+import { CircleAlert, Info } from 'lucide-react'
+import { SCORE_FORMULA, type Dimension, type QualityScore } from '../lib/findings'
+
+/** Plain-language explanation of each dimension — the client is the reader. */
+const DIMENSION_EXPLAIN: Record<Dimension, string> = {
+  completeness: 'How much of your table is actually filled in. Empty cells mean orders that silently drop out of any report built on that column.',
+  validity: 'Whether values look the way they should — real dates, sensible numbers, one format per column.',
+  consistency: 'Whether the file agrees with itself: same spelling for the same thing, totals that add up, dates in a possible order.',
+  uniqueness: 'Whether each record is counted exactly once. Duplicated rows quietly inflate every total and average.',
+}
 
 const TIER_COLORS: Record<QualityScore['tier'], { text: string; bar: string; ring: string }> = {
   good: { text: 'text-emerald-600', bar: 'bg-emerald-500', ring: 'ring-emerald-200' },
@@ -28,7 +36,15 @@ export function ScoreCard({ score }: { score: QualityScore }) {
             {score.dimensions.map((d) => (
               <div key={d.dimension}>
                 <div className="flex items-baseline justify-between text-sm">
-                  <span className="text-slate-600">{d.label}</span>
+                  <span className="flex items-center gap-1.5 text-slate-600">
+                    {d.label}
+                    <span className="group relative inline-flex">
+                      <CircleAlert className="h-3.5 w-3.5 cursor-help text-slate-300 hover:text-slate-500" />
+                      <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1.5 hidden w-60 -translate-x-1/2 rounded-lg bg-slate-800 p-2.5 text-xs font-normal leading-relaxed text-white shadow-lg group-hover:block">
+                        {DIMENSION_EXPLAIN[d.dimension]}
+                      </span>
+                    </span>
+                  </span>
                   <span className="font-medium tabular-nums text-slate-700">{d.score}</span>
                 </div>
                 <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100">

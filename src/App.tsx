@@ -5,6 +5,7 @@ import { profileDataset } from './lib/profiler'
 import { buildFindings, computeScore } from './lib/findings'
 import { UploadZone } from './components/UploadZone'
 import { AiBriefing } from './components/AiBriefing'
+import { Collapsible } from './components/Collapsible'
 import { Dashboard } from './components/dashboard/Dashboard'
 import { heuristicSpec } from './lib/dashboard/spec'
 import type { DashboardResult } from './lib/ai/dashboard'
@@ -42,7 +43,7 @@ function App() {
   return (
     <div className="min-h-screen">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center gap-3 px-6 py-4">
+        <div className="mx-auto flex max-w-6xl items-center gap-3 px-6 py-4">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white">
             <BarChart3 className="h-5 w-5" />
           </div>
@@ -53,7 +54,7 @@ function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6 py-10">
+      <main className="mx-auto max-w-6xl px-6 py-10">
         {error && (
           <div className="mb-6 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
             <CircleX className="mt-0.5 h-4 w-4 shrink-0" />
@@ -106,20 +107,37 @@ function App() {
             )}
 
             <ScoreCard score={analysis.score} />
-            <AiBriefing
-              key={`${parsed.fileName}-${parsed.rows.length}`}
-              parsed={parsed}
-              profile={analysis.profile}
-              findings={analysis.findings}
-              onDashboard={setAiDashboard}
-            />
-            <Dashboard
-              spec={aiDashboard?.spec ?? heuristicSpec(analysis.profile)}
-              parsed={parsed}
-              profile={analysis.profile}
-              droppedByGuard={aiDashboard?.validation.dropped.length ?? 0}
-            />
-            <FindingsList findings={analysis.findings} />
+
+            <div className="grid items-start gap-8 lg:grid-cols-5">
+              <div className="lg:col-span-3">
+                <Dashboard
+                  spec={aiDashboard?.spec ?? heuristicSpec(analysis.profile)}
+                  parsed={parsed}
+                  profile={analysis.profile}
+                  droppedByGuard={aiDashboard?.validation.dropped.length ?? 0}
+                />
+              </div>
+              <div className="lg:col-span-2">
+                <AiBriefing
+                  key={`${parsed.fileName}-${parsed.rows.length}`}
+                  parsed={parsed}
+                  profile={analysis.profile}
+                  findings={analysis.findings}
+                  onDashboard={setAiDashboard}
+                />
+              </div>
+            </div>
+
+            <Collapsible
+              summary={
+                <h2 className="text-lg font-semibold tracking-tight">
+                  What we found{' '}
+                  <span className="ml-1 text-sm font-normal text-slate-400">{analysis.findings.length} findings</span>
+                </h2>
+              }
+            >
+              <FindingsList findings={analysis.findings} />
+            </Collapsible>
             <ColumnGlance columns={analysis.profile.columns} rowCount={analysis.profile.rowCount} />
 
             <details className="group">

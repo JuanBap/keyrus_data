@@ -19,9 +19,9 @@ const generate = page.getByRole('button', { name: /Generate briefing/i })
 if (await generate.count()) {
   console.log('Generating AI briefing for the screenshot (takes ~30s)…')
   await generate.click()
-  // Unique to the FINISHED state — the section subtitle also says "executive
-  // summary", which made a text= wait resolve during loading. Lesson learned.
-  await page.waitForSelector('text=Questions for the kickoff', { timeout: 120_000 })
+  // Unique to the FINISHED state — an earlier version waited on text that also
+  // appeared in the section subtitle and captured mid-loading. Lesson learned.
+  await page.waitForSelector('text=Your data, in short', { timeout: 120_000 })
   await page.waitForSelector('text=cards selected by Claude', { timeout: 60_000 })
   await page.waitForTimeout(1000)
 } else {

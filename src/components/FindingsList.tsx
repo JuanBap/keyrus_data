@@ -10,9 +10,6 @@ const SECTIONS: { severity: Severity; label: string; icon: typeof Flag; iconClas
 export function FindingsList({ findings }: { findings: Finding[] }) {
   return (
     <section className="space-y-5">
-      <h2 className="text-lg font-semibold tracking-tight">
-        What we found <span className="ml-1 text-sm font-normal text-slate-400">{findings.length} findings</span>
-      </h2>
       {SECTIONS.map(({ severity, label, icon: Icon, iconClass, badgeClass }) => {
         const group = findings.filter((f) => f.severity === severity)
         if (group.length === 0) return null
