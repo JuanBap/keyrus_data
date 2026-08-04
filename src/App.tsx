@@ -1,13 +1,25 @@
-import { useState } from 'react'
-import { BarChart3, CircleX } from 'lucide-react'
-import { parseCsvFile, type ParsedCsv } from './lib/csv'
+import { useMemo, useState } from 'react'
+import { AlertTriangle, BarChart3, ChevronDown, CircleX, FileSpreadsheet, RotateCcw } from 'lucide-react'
+import { delimiterLabel, parseCsvFile, type ParsedCsv } from './lib/csv'
+import { profileDataset } from './lib/profiler'
+import { buildFindings, computeScore } from './lib/findings'
 import { UploadZone } from './components/UploadZone'
 import { ParsePreview } from './components/ParsePreview'
+import { ScoreCard } from './components/ScoreCard'
+import { FindingsList } from './components/FindingsList'
+import { ColumnGlance } from './components/ColumnGlance'
 
 function App() {
   const [parsed, setParsed] = useState<ParsedCsv | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+
+  const analysis = useMemo(() => {
+    if (!parsed) return null
+    const profile = profileDataset(parsed)
+    const findings = buildFindings(profile)
+    return { profile, findings, score: computeScore(findings) }
+  }, [parsed])
 
   async function handleFile(file: File) {
     setBusy(true)
@@ -42,16 +54,64 @@ function App() {
             {error}
           </div>
         )}
-        {parsed ? (
-          <ParsePreview
-            data={parsed}
-            onReset={() => {
-              setParsed(null)
-              setError(null)
-            }}
-          />
-        ) : (
-          <UploadZone onFile={handleFile} busy={busy} />
+
+        {!parsed && <UploadZone onFile={handleFile} busy={busy} />}
+
+        {parsed && analysis && (
+          <div className="space-y-8">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <FileSpreadsheet className="h-5 w-5 shrink-0 text-indigo-500" />
+              <span className="max-w-60 truncate font-medium" title={parsed.fileName}>
+                {parsed.fileName}
+              </span>
+              <span className="rounded-full bg-slate-200/70 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+                {parsed.rows.length.toLocaleString()}
+                {parsed.truncated ? '+' : ''} rows × {parsed.headers.length} cols
+              </span>
+              <span className="rounded-full bg-slate-200/70 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+                {delimiterLabel(parsed.delimiter)}-separated
+              </span>
+              <span className="rounded-full bg-slate-200/70 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+                {parsed.headerWasDetected ? 'header detected' : 'header generated'}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setParsed(null)
+                  setError(null)
+                }}
+                className="ml-auto flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Different file
+              </button>
+            </div>
+
+            {parsed.warnings.length > 0 && (
+              <ul className="space-y-1.5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+                {parsed.warnings.map((w) => (
+                  <li key={w} className="flex gap-2">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                    {w}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <ScoreCard score={analysis.score} />
+            <FindingsList findings={analysis.findings} />
+            <ColumnGlance columns={analysis.profile.columns} rowCount={analysis.profile.rowCount} />
+
+            <details className="group">
+              <summary className="flex cursor-pointer items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-700">
+                <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+                Raw data preview
+              </summary>
+              <div className="mt-3">
+                <ParsePreview data={parsed} />
+              </div>
+            </details>
+          </div>
         )}
       </main>
     </div>
