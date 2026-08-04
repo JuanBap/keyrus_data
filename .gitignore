@@ -1,6 +1,7 @@
 # Secrets — never commit keys (reviewers supply their own via the UI)
 .env
 .env.*
+!.env.example
 *.local
 
 # Dependencies / build output
